@@ -1,16 +1,71 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# 03-anylist
 
+API GraphQL de listas de compra con usuarios, roles y JWT.
 
-# Dev
-1. Clonar el proyecto 
-2. Copiar el archivo ```.env.template``` y renombrar a ```.env```
-3. Ejecutar ```yarn install```
-4. Levantar la imagen de base de datos ```docker-compose up -d```
-5. Ejecutar la aplicación ```yarn start:dev```
-6. Visitar el sitio ```localhost:3000/graphql```
-7. Ejecutar la __"mutation"__ executeSeed, para llenar la base de datos con información
+## Stack
 
+- NestJS 11.0.1
+- TypeScript 5.7.3
+- RxJS 7.8.1
+- TypeORM 0.3.25
+- PostgreSQL (pg) 8.16.3
+- GraphQL 16.11.0
+- Apollo Server 4.12.2
+- Jest 29.7.0
 
+## Arquitectura
 
+- GraphQL code-first + TypeORM/PostgreSQL.
+- El contexto GraphQL valida el JWT antes de exponer el esquema.
+
+### Estructura
+
+| Ruta | Contenido |
+|---|---|
+| `src/auth/` | Signup/login, guard, strategy, `@CurrentUser` |
+| `src/users/ · src/items/ · src/lists/ · src/list-item/` | Resolvers, services, entities |
+| `src/common/` | Args de paginación y búsqueda |
+| `src/seed/` | Mutation de seed |
+
+## Puesta en marcha
+
+```bash
+yarn install
+cp .env.template .env   # completar valores
+yarn start:dev
+```
+
+### Variables de entorno
+
+Definidas a partir de `.env.template`:
+
+- `STATE`
+- `DB_PASSWORD`
+- `DB_NAME`
+- `DB_HOST`
+- `DB_PORT`
+- `DB_USERNAME`
+- `JWT_SECRET`
+- `PORT`
+
+## Scripts
+
+| Comando | Ejecuta |
+|---|---|
+| `yarn build` | `nest build` |
+| `yarn format` | `prettier --write "src/**/*.ts" "test/**/*.ts"` |
+| `yarn start` | `nest start` |
+| `yarn start:dev` | `nest start --watch` |
+| `yarn start:debug` | `nest start --debug --watch` |
+| `yarn start:prod` | `node dist/main` |
+| `yarn lint` | `eslint "{src,apps,libs,test}/**/*.ts" --fix` |
+| `yarn test` | `jest` |
+| `yarn test:watch` | `jest --watch` |
+| `yarn test:cov` | `jest --coverage` |
+| `yarn test:debug` | `node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand` |
+| `yarn test:e2e` | `jest --config ./test/jest-e2e.json` |
+
+## Notas
+
+- Llenar datos con la mutation `executeSeed`.
+- `STATE=prod` activa SSL de base de datos.
